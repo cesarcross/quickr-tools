@@ -18,10 +18,14 @@ export function TipCalculator() {
   const [bill, setBill] = useState("")
   const [tipPercent, setTipPercent] = useState(15)
   const [customTip, setCustomTip] = useState("")
-  const [people, setPeople] = useState(1)
+  const [peopleRaw, setPeopleRaw] = useState("1")
 
   const billNum = parseFloat(bill.replace(",", ".")) || 0
-  const peopleNum = Math.max(1, Math.floor(people) || 1)
+  const peopleNum = useMemo(() => {
+    const n = parseInt(peopleRaw, 10)
+    if (peopleRaw === "" || Number.isNaN(n) || n < 1) return 1
+    return n
+  }, [peopleRaw])
 
   const effectiveTip = useMemo(() => {
     if (customTip !== "") {
@@ -112,10 +116,25 @@ export function TipCalculator() {
             <Label htmlFor="people">People</Label>
             <Input
               id="people"
-              type="number"
-              min={1}
-              value={people}
-              onChange={(e) => setPeople(Number(e.target.value) || 1)}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              value={peopleRaw}
+              onChange={(e) => {
+                const next = e.target.value
+                if (next === "") {
+                  setPeopleRaw("")
+                  return
+                }
+                if (/^\d+$/.test(next)) setPeopleRaw(next)
+              }}
+              onBlur={() => {
+                const n = parseInt(peopleRaw, 10)
+                if (peopleRaw === "" || Number.isNaN(n) || n < 1) {
+                  setPeopleRaw("1")
+                }
+              }}
               className="bg-background border-border max-w-xs font-mono"
             />
           </div>
