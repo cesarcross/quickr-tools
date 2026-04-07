@@ -27,13 +27,13 @@ export async function shortenUrl(
     return { error: "Enter a URL" }
   }
   if (!isValidUrl(url)) {
-    return { error: "Invalid URL (use http or https)" }
+    return { error: "Use a full link starting with http:// or https://" }
   }
 
   if (!isSupabaseConfigured()) {
     return {
       error:
-        "Supabase is not configured. Copy .env.local.example to .env.local and add your keys.",
+        "Short links aren’t available here yet. The person who runs this site still needs to turn that feature on.",
     }
   }
 
@@ -55,7 +55,7 @@ export async function shortenUrl(
     return { error: "Could not generate a unique link. Try again." }
   } catch {
     return {
-      error: "Could not reach Supabase. Check your keys and table setup.",
+      error: "We couldn’t save your link. Please try again in a moment.",
     }
   }
 }

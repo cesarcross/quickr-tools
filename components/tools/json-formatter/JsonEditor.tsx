@@ -41,9 +41,9 @@ export function JsonEditor() {
     <div className="space-y-4">
       <Card className="border-border bg-muted/20">
         <CardHeader>
-          <CardTitle>Input</CardTitle>
+          <CardTitle>Your data</CardTitle>
           <CardDescription>
-            Paste JSON — validate to format, minify, and highlight.
+            Paste structured data (JSON). We’ll tidy it up and check that it’s valid.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -52,7 +52,7 @@ export function JsonEditor() {
             onChange={(e) => setRaw(e.target.value)}
             className="bg-background border-border min-h-[180px] font-mono text-sm"
             spellCheck={false}
-            aria-label="JSON input"
+            aria-label="Data to format"
           />
           <div className="flex flex-wrap gap-2">
             <Button
@@ -60,7 +60,7 @@ export function JsonEditor() {
               onClick={runValidate}
               className="bg-accent-blue hover:bg-accent-blue-hover"
             >
-              Validate & format
+              Check & tidy
             </Button>
             <Button
               type="button"
@@ -68,7 +68,7 @@ export function JsonEditor() {
               onClick={() => pretty && setMode("pretty")}
               disabled={!pretty}
             >
-              Pretty
+              Easy to read
             </Button>
             <Button
               type="button"
@@ -76,7 +76,7 @@ export function JsonEditor() {
               onClick={() => minified && setMode("minified")}
               disabled={!minified}
             >
-              Minify
+              Compact
             </Button>
           </div>
           {error ? (
@@ -88,7 +88,7 @@ export function JsonEditor() {
       </Card>
       <Card className="border-border overflow-hidden">
         <CardHeader>
-          <CardTitle>Output</CardTitle>
+          <CardTitle>Result</CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           <div className="bg-background max-h-[400px] overflow-auto">

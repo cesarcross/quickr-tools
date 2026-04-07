@@ -12,10 +12,10 @@ import remarkGfm from "remark-gfm"
 
 const defaultMd = `# Hello
 
-Write **Markdown** on the left — preview updates on the right.
+Write on the left with simple formatting — see the result on the right.
 
 - Lists work
-- [Links](https://nextjs.org) too
+- [Links](https://example.com) too
 
 | Col | Col |
 | --- | --- |
@@ -57,12 +57,12 @@ export function MarkdownEditor() {
           {copied ? (
             <>
               <Check className="size-4" aria-hidden />
-              HTML copied
+              Copied
             </>
           ) : (
             <>
               <Copy className="size-4" aria-hidden />
-              Copy HTML
+              Copy for web
             </>
           )}
         </Button>
@@ -82,7 +82,7 @@ export function MarkdownEditor() {
       </div>
       <div className="grid min-h-[420px] flex-1 gap-4 lg:grid-cols-2">
         <label className="sr-only" htmlFor="md-input">
-          Markdown source
+          Your text
         </label>
         <Textarea
           id="md-input"

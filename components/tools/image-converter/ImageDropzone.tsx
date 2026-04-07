@@ -92,7 +92,7 @@ export function ImageDropzone() {
       URL.revokeObjectURL(url)
     } catch {
       setError(
-        "Conversion failed. AVIF/WebP may be unsupported in this browser — try PNG or JPEG.",
+        "Couldn’t convert to that format. Try PNG or JPEG instead — they work everywhere.",
       )
     } finally {
       setBusy(false)
@@ -104,8 +104,7 @@ export function ImageDropzone() {
       <CardHeader>
         <CardTitle>Convert & resize</CardTitle>
         <CardDescription>
-          PNG/JPEG/WebP in — choose output format, max width, and quality.
-          Processing stays in your browser.
+          Pick a format, size, and quality. 
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

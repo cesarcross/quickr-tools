@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "QR Code Generator",
-  description: "Create downloadable QR codes with custom colors and size.",
+  description: "Make a QR code for a link or short text and download it as an image.",
 }
 
 export default function QrGeneratorPage() {
   return (
     <ToolLayout
       title="QR Code Generator"
-      description="Encode URLs or text as PNG — rendered locally in your browser."
+      description="Turn a website, phone number, or short message into a square code people can scan with their camera."
     >
       <QrForm />
     </ToolLayout>

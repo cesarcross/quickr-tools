@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
+import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -19,25 +20,25 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "DevTools Hub",
-    template: "%s · DevTools Hub",
+    default: "Quickr Tools",
+    template: "%s · Quickr Tools",
   },
   description:
-    "Fast, privacy-first browser tools for developers. No sign-up. No tracking.",
+    "Fast, private tools you can use for free. No account. No tracking.",
   openGraph: {
-    title: "DevTools Hub",
+    title: "Quickr Tools",
     description:
-      "Encode, convert, preview, and share — in your browser. No sign-up, no tracking.",
+      "Convert files, preview text, plan tips, and more — free and private.",
     url: appUrl,
-    siteName: "DevTools Hub",
+    siteName: "Quickr Tools",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DevTools Hub",
+    title: "Quickr Tools",
     description:
-      "Fast, privacy-first browser tools for developers. No sign-up. No tracking.",
+      "Fast, private tools you can use for free. No account. No tracking.",
   },
 }
 
@@ -49,12 +50,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-background text-foreground flex min-h-full flex-col">
-        <Header />
-        <main className="flex flex-1 flex-col">{children}</main>
-        <Footer />
+      <body className="bg-background text-foreground flex min-h-full flex-col transition-colors duration-300">
+        <ThemeProvider>
+          <Header />
+          <main className="flex flex-1 flex-col">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

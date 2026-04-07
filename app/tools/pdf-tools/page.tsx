@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "PDF Tools",
-  description: "Merge and optimize PDFs in the browser with pdf-lib.",
+  description: "Join PDFs together or save a smaller copy.",
 }
 
 export default function PdfToolsPage() {
   return (
     <ToolLayout
       title="PDF Tools"
-      description="Merge multiple PDFs or rewrite a single file client-side. No uploads to our servers."
+      description="Combine files into one PDF, or save a new copy that may be a bit smaller."
     >
       <PdfDropzone />
     </ToolLayout>

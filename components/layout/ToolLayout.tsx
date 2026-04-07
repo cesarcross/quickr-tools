@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { cn } from "@/lib/utils"
 import { ArrowLeft } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -6,11 +7,23 @@ interface ToolLayoutProps {
   title: string
   description: string
   children: ReactNode
+  /** Wider content area for tools like gradient builder */
+  wide?: boolean
 }
 
-export function ToolLayout({ title, description, children }: ToolLayoutProps) {
+export function ToolLayout({
+  title,
+  description,
+  children,
+  wide = false,
+}: ToolLayoutProps) {
   return (
-    <div className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6">
+    <div
+      className={cn(
+        "mx-auto w-full flex-1 px-4 py-8 sm:px-6",
+        wide ? "max-w-6xl" : "max-w-4xl",
+      )}
+    >
       <Link
         href="/"
         className="text-muted-foreground hover:text-foreground focus-visible:ring-ring mb-8 inline-flex items-center gap-2 text-sm transition-colors focus-visible:rounded focus-visible:ring-2 focus-visible:outline-none"

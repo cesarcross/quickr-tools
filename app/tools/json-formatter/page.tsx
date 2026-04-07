@@ -4,15 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "JSON Formatter",
-  description:
-    "Validate, pretty-print, and minify JSON with syntax highlighting.",
+  description: "Tidy structured data and spot mistakes before you use it elsewhere.",
 }
 
 export default function JsonFormatterPage() {
   return (
     <ToolLayout
       title="JSON Formatter"
-      description="Parse safely, switch between pretty and minified output, and scan with highlighted syntax."
+      description="Paste data used by many apps and websites. We’ll line it up neatly, shrink it, or show errors in plain language."
     >
       <JsonEditor />
     </ToolLayout>
