@@ -15,7 +15,7 @@ import { useCallback, useRef, useState } from "react"
 import { QRCodeCanvas } from "qrcode.react"
 
 export function QrForm() {
-  const [text, setText] = useState("https://vercel.com")
+  const [text, setText] = useState("https://example.com")
   const [size, setSize] = useState(256)
   const [fg, setFg] = useState("#0a0a0a")
   const [bg, setBg] = useState("#ffffff")
@@ -37,7 +37,7 @@ export function QrForm() {
         <CardHeader>
           <CardTitle>Content</CardTitle>
           <CardDescription>
-            URL or any text — rendered entirely in your browser.
+            URL or any text.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

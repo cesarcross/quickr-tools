@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Markdown Preview",
-  description: "Live Markdown preview with GFM support and HTML copy.",
+  description: "Write with simple formatting and see a live preview.",
 }
 
 export default function MarkdownPreviewPage() {
   return (
     <ToolLayout
       title="Markdown Preview"
-      description="Split view with GitHub-flavored Markdown and optional fullscreen."
+      description="Type on the left with headings, lists, and links — see the finished look on the right. Copy the result for blogs and sites."
     >
       <MarkdownEditor />
     </ToolLayout>

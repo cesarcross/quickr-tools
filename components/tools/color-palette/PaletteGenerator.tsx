@@ -87,12 +87,13 @@ export function PaletteGenerator() {
         <CardHeader>
           <CardTitle>Base color</CardTitle>
           <CardDescription>
-            Enter hex or randomize, then pick a harmony.
+            Type a color code or tap Random, then choose a style that goes well
+            together.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <Label htmlFor="hex">Hex</Label>
+            <Label htmlFor="hex">Color code (#)</Label>
             <Input
               id="hex"
               value={hex}

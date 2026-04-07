@@ -4,15 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Image Converter",
-  description:
-    "Convert and resize images to WebP, AVIF, PNG, or JPEG in the browser.",
+  description: "Change image format or resize photos.",
 }
 
 export default function ImageConverterPage() {
   return (
     <ToolLayout
       title="Image Converter"
-      description="Resize and transcode images with the Canvas API — files never leave your device."
+      description="Turn photos into another format or shrink them for email and social media."
     >
       <ImageDropzone />
     </ToolLayout>

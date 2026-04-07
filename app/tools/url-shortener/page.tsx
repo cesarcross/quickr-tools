@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "URL Shortener",
-  description: "Shorten links with optional QR codes and click tracking.",
+  description: "Short links that are easy to share, plus a QR code.",
 }
 
 export default function UrlShortenerPage() {
   return (
     <ToolLayout
       title="URL Shortener"
-      description="Create short links that redirect through your app. Requires Supabase (see README)."
+      description="Paste a long link and get a short one you can text or print as a QR code."
     >
       <ShortenForm />
     </ToolLayout>

@@ -1,4 +1,4 @@
-# context.md — DevTools Hub
+# context.md — Quickr Tools
 
 > Documentação de referência para o Cursor / Claude Code.
 > Leia este arquivo inteiro antes de gerar qualquer código.
@@ -7,7 +7,7 @@
 
 ## Visão geral do projeto
 
-**DevTools Hub** é um web app de ferramentas utilitárias para desenvolvedores e usuários em geral.
+**Quickr Tools** é um web app de ferramentas utilitárias para diversos públicos (trabalho, estudo, dia a dia).
 O objetivo é ter um produto real, com deploy público, que sirva como peça de portfólio senior-level.
 
 - Visual: dark mode first, clean, tipografia forte, microinterações
@@ -33,7 +33,7 @@ O objetivo é ter um produto real, com deploy público, que sirva como peça de 
 ## Estrutura de pastas (monorepo)
 
 ```
-devtools-hub/
+quickr-tools/
 ├── apps/
 │   └── web/                          # Next.js app principal
 │       ├── app/
@@ -108,7 +108,7 @@ devtools-hub/
 
 ### 1. URL Shortener
 - Input: URL longa
-- Output: slug curto (ex: `devtools.vercel.app/go/abc123`)
+- Output: slug curto (ex: `quickr-tools.vercel.app/go/abc123`)
 - Backend: Supabase tabela `links` (id, slug, original_url, created_at, clicks)
 - Server Action: valida URL, gera slug único (nanoid 6 chars), salva no Supabase
 - Redirect: `app/[slug]/page.tsx` com `redirect()` do Next.js
@@ -308,7 +308,7 @@ Dia 13 — Buffer / fix de bugs pós-deploy
 ## README — estrutura sugerida
 
 ```markdown
-# DevTools Hub
+# Quickr Tools
 
 > A collection of fast, privacy-first browser tools. No sign-up. No tracking.
 

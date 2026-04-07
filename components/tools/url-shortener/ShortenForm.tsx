@@ -28,7 +28,7 @@ export function ShortenForm() {
     <div className="space-y-8">
       <form action={formAction} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="url">Long URL</Label>
+          <Label htmlFor="url">Paste your URL</Label>
           <Input
             id="url"
             name="url"

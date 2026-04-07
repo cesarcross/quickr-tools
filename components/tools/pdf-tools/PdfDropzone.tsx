@@ -74,7 +74,7 @@ export function PdfDropzone() {
         compressFile.name.replace(/\.pdf$/i, "") + "-optimized.pdf",
       )
       setMessage(
-        "Saved an optimized copy. pdf-lib rewrites the file; size gains vary. Heavy compression needs a dedicated encoder.",
+        "Saved a new copy. File size might shrink a bit — results depend on the original. For the smallest possible files, use a dedicated PDF app.",
       )
     } catch {
       setMessage("Could not process that PDF.")
@@ -86,11 +86,9 @@ export function PdfDropzone() {
   return (
     <Card className="border-border bg-muted/20">
       <CardHeader>
-        <CardTitle>PDF merge & optimize</CardTitle>
+        <CardTitle>Merge or shrink PDFs</CardTitle>
         <CardDescription>
-          Merge runs fully in your browser. Optimize rewrites the PDF with
-          object streams — results vary; it is not the same as server-side
-          compression.
+          Combine PDFs into one file, or generate a smaller copy.
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -1,20 +1,30 @@
-# DevTools Hub
+# Quickr Tools
 
-> Fast, privacy-first browser tools for developers. No sign-up. No tracking.
+> Fast, private tools you can use for free. No account. No tracking.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com/)
 
 ## Features
 
-- **URL Shortener** — Short links with click tracking (requires Supabase)
-- **PDF Tools** — Merge and optimize PDFs with [pdf-lib](https://pdf-lib.js.org/)
-- **Image Converter** — PNG / JPEG / WebP → WebP, AVIF, PNG, or JPEG via Canvas
-- **Markdown Preview** — Live preview with GitHub-flavored Markdown
-- **JSON Formatter** — Validate, pretty-print, minify, syntax highlight
-- **Color Palette** — Complementary, analogous, and triadic palettes from one color
-- **QR Code Generator** — Downloadable PNG with size and color controls
+**Links & QR:** URL Shortener (optional online save), QR Code Generator  
+
+**PDF:** Merger & Compress, Extract PDF Page  
+
+**Images:** Image Converter, Remove Background, Color Palette, Gradient Generator  
+
+**Writing & data:** JSON Formatter, Markdown Preview, Regex Tester  
+
+**Money:** Tip Calculator, Compound Interest (with chart)  
+
+**Text:** Word Counter  
+
+The home page has **category filters** (with animation) and a **light / dark** theme.
 
 ## Tech stack
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Supabase (shortener only) · Vercel-ready
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Framer Motion · next-themes · Recharts · Supabase (shortener only) · @imgly/background-removal · Vercel-ready
 
 ## Running locally
 
@@ -35,15 +45,19 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Short URLs look like `{NEXT_PUBLIC_APP_URL}/go/{slug}`.
 
+### Screenshots
+
+_Add screenshots of the home page and 1–2 tools here after deploy._
+
 ## Scripts
 
-| Command        | Description              |
-| -------------- | ------------------------ |
-| `pnpm dev`     | Development server       |
-| `pnpm build`   | Production build         |
-| `pnpm start`   | Start production server  |
-| `pnpm lint`    | ESLint                   |
-| `pnpm format`  | Prettier write           |
+| Command       | Description             |
+| ------------- | ----------------------- |
+| `pnpm dev`    | Development server      |
+| `pnpm build`  | Production build        |
+| `pnpm start`  | Start production server |
+| `pnpm lint`   | ESLint                  |
+| `pnpm format` | Prettier write          |
 
 ## Deploy
 
