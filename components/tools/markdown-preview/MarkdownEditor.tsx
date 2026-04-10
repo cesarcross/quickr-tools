@@ -12,7 +12,7 @@ import remarkGfm from "remark-gfm"
 
 const defaultMd = `# Hello
 
-Write on the left with simple formatting — see the result on the right.
+Write on the left with simple formatting to see the result on the right.
 
 - Lists work
 - [Links](https://example.com) too

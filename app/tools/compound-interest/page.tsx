@@ -11,7 +11,7 @@ export default function CompoundInterestPage() {
   return (
     <ToolLayout
       title="Compound Interest"
-      description="Plug in amounts, interest, and years — the chart shows what you put in versus what you might end up with."
+      description="Plug in amounts, interest, and years. The chart displays your investment versus what you might end up with."
       wide
     >
       <CompoundInterestCalculator />

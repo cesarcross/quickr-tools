@@ -1,5 +1,6 @@
-export type YearData = {
-  year: number
+export type CompoundChartPoint = {
+  /** Time elapsed in years from the start (e.g. 0.25 = 3 months) */
+  t: number
   invested: number
   total: number
 }
@@ -10,9 +11,9 @@ export function projectCompoundInterest(
   annualRatePercent: number,
   years: number,
   compounding: "monthly" | "annual",
-): YearData[] {
+): CompoundChartPoint[] {
   const r = annualRatePercent / 100
-  const out: YearData[] = []
+  const out: CompoundChartPoint[] = []
   if (years < 1 || principal < 0 || monthlyContribution < 0) return out
 
   if (compounding === "monthly") {
@@ -23,16 +24,20 @@ export function projectCompoundInterest(
     for (let m = 1; m <= totalMonths; m++) {
       balance = balance * (1 + rm) + monthlyContribution
       invested += monthlyContribution
-      if (m % 12 === 0) {
-        out.push({
-          year: m / 12,
-          invested,
-          total: balance,
-        })
-      }
+      out.push({
+        t: m / 12,
+        invested,
+        total: balance,
+      })
     }
     return out
   }
+
+  out.push({
+    t: 0,
+    invested: principal,
+    total: principal,
+  })
 
   let balance = principal
   let invested = principal
@@ -43,7 +48,7 @@ export function projectCompoundInterest(
     }
     balance *= 1 + r
     out.push({
-      year: y,
+      t: y,
       invested,
       total: balance,
     })

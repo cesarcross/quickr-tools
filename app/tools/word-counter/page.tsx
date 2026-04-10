@@ -11,7 +11,7 @@ export default function WordCounterPage() {
   return (
     <ToolLayout
       title="Word Counter"
-      description="Paste homework, posts, or scripts — see length and about how long it takes to read."
+      description="Paste homework, posts, or scripts. See the length and about how long it takes to read."
     >
       <WordCounter />
     </ToolLayout>

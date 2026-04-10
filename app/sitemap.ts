@@ -1,10 +1,9 @@
 import { tools } from "@/lib/tools-config"
+import { getSiteUrl } from "@/lib/site-url"
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = (
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
-  ).replace(/\/$/, "")
+  const base = getSiteUrl()
   const lastModified = new Date()
   const entries: MetadataRoute.Sitemap = [
     { url: base, lastModified },
