@@ -11,7 +11,7 @@ export default function RegexTesterPage() {
   return (
     <ToolLayout
       title="Regex Tester"
-      description="Search with advanced patterns and see every match — useful for editing long text or checking data."
+      description="Search with advanced patterns and see every match. Useful for editing long text or checking data."
     >
       <RegexTester />
     </ToolLayout>

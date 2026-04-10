@@ -21,7 +21,7 @@ export function HomeContent() {
           Handy tools that respect your time
         </h1>
         <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
-          Convert files, check text, plan tips, and more — free, private, and quick. No
+          Convert files, check text, plan tips, and more. Free, private, and quick. No
           account needed.
         </p>
       </div>

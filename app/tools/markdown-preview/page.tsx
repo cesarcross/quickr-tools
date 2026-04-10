@@ -11,7 +11,7 @@ export default function MarkdownPreviewPage() {
   return (
     <ToolLayout
       title="Markdown Preview"
-      description="Type on the left with headings, lists, and links — see the finished look on the right. Copy the result for blogs and sites."
+      description="Type on the left with headings, lists, and links to see the finished look on the right. Copy the result for blogs and sites."
     >
       <MarkdownEditor />
     </ToolLayout>

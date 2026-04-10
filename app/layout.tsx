@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { ThemeProvider } from "@/components/theme-provider"
+import { getSiteUrl } from "@/lib/site-url"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -15,21 +16,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
+const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Quickr Tools",
     template: "%s · Quickr Tools",
   },
   description:
-    "Fast, private tools you can use for free. No account. No tracking.",
+    "Fast, private tools you can use for free.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Quickr Tools",
     description:
-      "Convert files, preview text, plan tips, and more — free and private.",
-    url: appUrl,
+      "Convert files, preview text, plan tips, and more. Free and private.",
+    url: siteUrl,
     siteName: "Quickr Tools",
     locale: "en_US",
     type: "website",
@@ -38,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Quickr Tools",
     description:
-      "Fast, private tools you can use for free. No account. No tracking.",
+      "Fast, private tools you can use for free.",
   },
 }
 

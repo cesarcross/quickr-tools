@@ -24,7 +24,7 @@ export function RegexTester() {
   const [pattern, setPattern] = useState("\\w+")
   const [flags, setFlags] = useState<Set<string>>(new Set(["g"]))
   const [haystack, setHaystack] = useState(
-    "Hello world 123 — try searching for words or numbers.",
+    "Hello world 123. Try searching for words or numbers.",
   )
 
   const { regex, error, matches, groupsPreview } = useMemo(() => {

@@ -11,7 +11,7 @@ export default function TipCalculatorPage() {
   return (
     <ToolLayout
       title="Tip Calculator"
-      description="Enter the bill, pick a tip, and how many people — see each share in seconds."
+      description="Enter the bill, pick a tip, and how many people to split the bill between."
     >
       <TipCalculator />
     </ToolLayout>

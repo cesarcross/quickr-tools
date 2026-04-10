@@ -46,13 +46,18 @@ export function CompoundInterestCalculator() {
     "monthly",
   )
 
+  const horizonYears = useMemo(
+    () =>
+      Math.min(80, Math.max(1, Math.floor(parseFloat(years.replace(",", ".")) || 1))),
+    [years],
+  )
+
   const data = useMemo(() => {
     const p = parseFloat(principal.replace(",", ".")) || 0
     const m = parseFloat(monthly.replace(",", ".")) || 0
     const r = parseFloat(rate.replace(",", ".")) || 0
-    const y = Math.min(80, Math.max(1, Math.floor(parseFloat(years) || 1)))
-    return projectCompoundInterest(p, m, r, y, compounding)
-  }, [principal, monthly, rate, years, compounding])
+    return projectCompoundInterest(p, m, r, horizonYears, compounding)
+  }, [principal, monthly, rate, horizonYears, compounding])
 
   const summary = useMemo(() => {
     if (!data.length) {
@@ -153,11 +158,18 @@ export function CompoundInterestCalculator() {
           <CardTitle>Growth</CardTitle>
           <CardDescription>
             Gray line: total money you put in. Blue line: balance including interest.
-            One point per year.
+            {compounding === "monthly"
+              ? " Monthly compounding shows one point per month (smoother curve)."
+              : " Annual compounding shows one point at the end of each year."}
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-2">
-          <CompoundInterestChart data={data} />
+          <CompoundInterestChart
+            key={compounding}
+            data={data}
+            horizonYears={horizonYears}
+            compounding={compounding}
+          />
         </CardContent>
       </Card>
     </div>
